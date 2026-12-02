@@ -10,6 +10,8 @@ import Preview from "./Preview";
 
 import MainLayout from "./MainLayout";
 import Admin from "./Admin";
+import PlayerGame from "./PlayerGame";
+import HostGame from "./HostGame";
 const App = () => {
     return (
         <>
@@ -24,6 +26,8 @@ const App = () => {
                 <Route path="/admin" component={Admin} />
                 <Route path="/room-code" component={RoomCode}/>
                 <Route path="/preview" component={Preview}/>
+                <Route path="/player-game" component={PlayerGame}/>
+                <Route path="/host-game-host" component={HostGame}/>
             </Router> 
         </>
     )    
