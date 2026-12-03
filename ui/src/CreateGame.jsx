@@ -61,7 +61,14 @@ function CreateGameForm() {
         return;
       }
 
-      navigate("/display-code", { state: data });
+      if (data.session?.id) {
+        sessionStorage.setItem("icebreaker_session_id", data.session.id);
+      }
+      if (data.session?.host_token) {
+        sessionStorage.setItem("icebreaker_host_token", data.session.host_token);
+      }
+
+      navigate(`/display-code?session=${data.session.id}`, { state: data });
     } catch (err) {
       setError("Tidak dapat terhubung ke server.");
     } finally {
