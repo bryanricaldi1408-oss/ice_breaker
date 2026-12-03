@@ -9,7 +9,7 @@
 git clone https://github.com/bryanricaldi1408-oss/ice_breaker.git
 ```
 
-### 2. Setup database from terminal
+### 2a. Setup database from terminal
 1. Masuk ke PostgreSQL
    ```
    psql -U postgres
@@ -26,7 +26,7 @@ git clone https://github.com/bryanricaldi1408-oss/ice_breaker.git
    psql -U postgres -d icebreaker -f "path/ke/folder/project/db.sql"
    ```
 
-### 3. Setup database from pgAdmin 4
+### 2b. Setup database from pgAdmin 4
 1. Buka pgAdmin 4
 2. Login
 3. Klik kanan pada **Databases** --> **Create** --> **Database...**
@@ -34,7 +34,7 @@ git clone https://github.com/bryanricaldi1408-oss/ice_breaker.git
 5. Klik tombol **Open File** → arahkan ke file `db.sql` di folder project
 6. Klik **Execute/Run** untuk menjalankan seluruh isi SQL
 
-### 4. Setup Backend
+### 3. Setup Backend
 
 ```bash
 # Masuk ke folder backend
@@ -47,7 +47,7 @@ npm install
 cd ..
 ```
 
-### 5. Setup Frontend (UI)
+### 4. Setup Frontend (UI)
 
 ```bash
 # Masuk folder ui
@@ -73,3 +73,5 @@ npm run dev
 ```
 
 Frontend akan berjalan di **http://localhost:3000**
+
+Backend (WIP)
