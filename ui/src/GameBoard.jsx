@@ -1,9 +1,20 @@
 
 import { For, Show } from "solid-js";
+import moveIcon from "./assets/move.svg";
+import talkIcon from "./assets/talk.svg";
+import createIcon from "./assets/create.svg";
+
+const WILDCARD_OPTIONS = [
+  { type: "move", label: "Move", icon: moveIcon },
+  { type: "talk", label: "Talk", icon: talkIcon },
+  { type: "create", label: "Create", icon: createIcon },
+];
 
 function GameBoard(props) {
   const game = () => props.gameState;
   const isHost = () => props.role === "host";
+  const currentTeamName = () =>
+    game().players[game().currentPlayer]?.name || "the current team";
 
   return (
     <div class="mx-auto w-full max-w-6xl rounded-xl p-5 shadow-xl">
@@ -78,16 +89,25 @@ function GameBoard(props) {
                   {game().activeCard.title}
                 </h2>
 
-                <p class="mb-6 text-center text-lg text-gray-700">
-                  {game().activeCard.prompt}
-                </p>
-
-                <button
-                  onClick={props.closeCard}
-                  class="w-full rounded-lg bg-purple-600 px-4 py-3 font-bold text-white hover:bg-purple-700"
+                <Show
+                  when={!game().activeCard.isWildcardPending}
+                  fallback={
+                    <p class="mb-2 text-center text-base font-semibold text-purple-600">
+                      Waiting for {currentTeamName()} to choose Move, Talk, or Create...
+                    </p>
+                  }
                 >
-                  Close and move on to the next team
-                </button>
+                  <p class="mb-6 text-center text-lg text-gray-700">
+                    {game().activeCard.prompt}
+                  </p>
+
+                  <button
+                    onClick={props.closeCard}
+                    class="w-full rounded-lg bg-purple-600 px-4 py-3 font-bold text-white hover:bg-purple-700 cursor-pointer"
+                  >
+                    Close and move on to the next team
+                  </button>
+                </Show>
 
               </div>
             </div>
@@ -116,14 +136,53 @@ function GameBoard(props) {
                   {game().activeCard.title}
                 </h2>
 
-                <div class="text-lg text-gray-700">
-                  <p>Your challenge:</p>
-                  <p>{game().activeCard.prompt}</p>
-                </div>
+                <Show
+                  when={game().activeCard.isWildcardPending}
+                  fallback={
+                    <>
+                      <div class="text-lg text-gray-700">
+                        <p>Your challenge:</p>
+                        <p>{game().activeCard.prompt}</p>
+                      </div>
 
-                <p class="mt-6 text-center text-sm font-semibold text-purple-600">
-                  Waiting for host to continue...
-                </p>
+                      <p class="mt-6 text-center text-sm font-semibold text-purple-600">
+                        Waiting for host to continue...
+                      </p>
+                    </>
+                  }
+                >
+                  <Show
+                    when={props.canChooseWildcard}
+                    fallback={
+                      <p class="mt-4 text-center text-base font-semibold text-purple-600">
+                        Waiting for {currentTeamName()} to choose Move, Talk, or Create...
+                      </p>
+                    }
+                  >
+                    <p class="mb-4 text-center text-base text-gray-700">
+                      Choose your challenge category:
+                    </p>
+                    <div class="grid grid-cols-3 gap-3">
+                      <For each={WILDCARD_OPTIONS}>
+                        {(option) => (
+                          <button
+                            type="button"
+                            disabled={props.isChoosingWildcard}
+                            onClick={() => props.chooseWildcard?.(option.type)}
+                            class="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-purple-500 bg-purple-50 p-3 font-bold text-purple-800 hover:bg-purple-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer transition"
+                          >
+                            <img
+                              src={option.icon}
+                              class="h-10 w-10 object-contain"
+                              alt={option.label}
+                            />
+                            <span class="text-sm">{option.label}</span>
+                          </button>
+                        )}
+                      </For>
+                    </div>
+                  </Show>
+                </Show>
 
               </div>
             </div>

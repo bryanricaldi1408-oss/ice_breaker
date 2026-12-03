@@ -19,6 +19,7 @@ const DisplayCode = () => {
     );
     const [error, setError] = createSignal("");
     const [isLoading, setIsLoading] = createSignal(!initialState.session);
+    const [isStarting, setIsStarting] = createSignal(false);
 
     const joinedTeamsCount = () => teams().filter((team) => team.is_joined).length;
 
@@ -51,6 +52,41 @@ const DisplayCode = () => {
             setError("Tidak dapat terhubung ke server.");
         } finally {
             setIsLoading(false);
+        }
+    };
+
+    const handleStartGame = async () => {
+        const sessionId = getSessionId();
+        if (!sessionId) {
+            setError("Sesi permainan tidak ditemukan.");
+            return;
+        }
+
+        setError("");
+        setIsStarting(true);
+
+        try {
+            const hostToken = sessionStorage.getItem("icebreaker_host_token") || undefined;
+            const response = await fetch(`${API_URL}/api/games/${sessionId}/start`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ hostToken }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.error || "Gagal memulai permainan.");
+                return;
+            }
+
+            navigate(`/host-game-host?session=${sessionId}`, { state: data });
+        } catch (err) {
+            setError("Tidak dapat terhubung ke server.");
+        } finally {
+            setIsStarting(false);
         }
     };
 
@@ -152,10 +188,11 @@ const DisplayCode = () => {
                 </div>
 
                 <button
-                    onClick={() => navigate("/room-code")}
-                    class="font-jakarta-sans font-bold bg-[#7209B7] hover:bg-[#8a21cf] p-2 m-5 text-white rounded-2xl w-175 cursor-pointer"
+                    onClick={handleStartGame}
+                    disabled={isStarting() || isLoading()}
+                    class="font-jakarta-sans font-bold bg-[#7209B7] hover:bg-[#8a21cf] p-2 m-5 text-white rounded-2xl w-175 disabled:opacity-60 cursor-pointer"
                 >
-                    Start Game
+                    {isStarting() ? "Starting Game..." : "Start Game"}
                 </button>
             </div>
         </>

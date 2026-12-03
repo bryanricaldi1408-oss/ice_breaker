@@ -57,6 +57,11 @@ const WaitingRoom = () => {
             setSession(data.session);
             setTeams(data.teams || []);
 
+            if (data.session?.status === "active") {
+                navigate(`/player-game?session=${data.session.id}`, { state: data });
+                return;
+            }
+
             const pid = getParticipantId();
             if (pid) {
                 const myTeam = (data.teams || []).find((team) => team.captain_id === pid);
@@ -102,6 +107,11 @@ const WaitingRoom = () => {
 
             setSession(data.session);
             setTeams(data.teams || []);
+
+            if (data.session?.status === "active") {
+                navigate(`/player-game?session=${data.session.id}`, { state: data });
+                return;
+            }
             setParticipant(data.participant);
             setSelectedTeamId(data.participant?.team_id || teamId);
         } catch (err) {
