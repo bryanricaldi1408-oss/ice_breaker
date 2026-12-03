@@ -1,10 +1,15 @@
-import { createSignal } from "solid-js";
-import { Index } from "solid-js";
-import { useNavigate } from "@solidjs/router"
+import { createSignal, Index, Show } from "solid-js";
+import { useNavigate } from "@solidjs/router";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function CreateGameForm() {
   const [teamCount, setTeamCount] = createSignal(2);
   const [teamNames, setTeamNames] = createSignal(["", ""]);
+  const [error, setError] = createSignal("");
+  const [isSubmitting, setIsSubmitting] = createSignal(false);
+
+  const navigate = useNavigate();
 
   const handleTeamCount = (e) => {
     const count = Math.max(
@@ -33,16 +38,36 @@ function CreateGameForm() {
     );
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setIsSubmitting(true);
 
-    console.log({
-      teamCount: teamCount(),
-      teamNames: teamNames()
-    });
+    try {
+      const response = await fetch(`${API_URL}/api/games`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          teamNames: teamNames(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Gagal membuat game.");
+        return;
+      }
+
+      navigate("/display-code", { state: data });
+    } catch (err) {
+      setError("Tidak dapat terhubung ke server.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
-
-  const navigate = useNavigate()
 
   return (
     <main class="flex flex-col min-h-screen w-screen items-center mt-7">
@@ -92,10 +117,21 @@ function CreateGameForm() {
                         )}
                     </Index>
                 </div>
+
+                <Show when={error()}>
+                  <p class="text-red-600 text-sm font-medium">{error()}</p>
+                </Show>
             </form>
           <div class="w-full max-w-md mt-2">
-              <button onClick={() => navigate("/display-code")} class="type= submit bg-[#7209B7] rounded-[10px] w-full py-2">
-                <p class="text-xl font-medium text-white">Continue to Lobby →</p> 
+              <button
+                type="submit"
+                form="create-game-form"
+                disabled={isSubmitting()}
+                class="bg-[#7209B7] rounded-[10px] w-full py-2 disabled:opacity-60 cursor-pointer"
+              >
+                <p class="text-xl font-medium text-white">
+                  {isSubmitting() ? "Creating..." : "Continue to Lobby →"}
+                </p>
               </button>
           </div>
         </div>
