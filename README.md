@@ -70,8 +70,12 @@ cd ui
 
 # Menggunakan npm
 npm run dev
+
+#Masuk folder backend
+cd ../backend
+
+# Run server
+node server.js
 ```
 
 Frontend akan berjalan di **http://localhost:3000**
-
-Backend (WIP)
