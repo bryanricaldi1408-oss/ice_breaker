@@ -6,7 +6,7 @@ import createIcon from "./assets/create.svg";
 import wildcardIcon from "./assets/wildcard.svg";
 import GameBoard from "./GameBoard";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const TEAM_COLORS = [
   "bg-red-500",
@@ -135,7 +135,7 @@ function BoardGame() {
     }
 
     try {
-      const response = await fetch(`${API_URL}/api/games/${sessionId}`);
+      const response = await fetch(`${API_URL}/games/${sessionId}`);
       const data = await response.json();
 
       if (!response.ok) {
@@ -160,7 +160,7 @@ function BoardGame() {
     setError("");
 
     try {
-      const response = await fetch(`${API_URL}/api/games/${sessionId}/roll`, {
+      const response = await fetch(`${API_URL}/games/${sessionId}/roll`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -193,7 +193,7 @@ function BoardGame() {
     setError("");
 
     try {
-      const response = await fetch(`${API_URL}/api/games/${sessionId}/choose-wildcard`, {
+      const response = await fetch(`${API_URL}/games/${sessionId}/choose-wildcard`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,7 +1,7 @@
 import { createSignal, Index, Show } from "solid-js";
 import { useNavigate } from "@solidjs/router";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function CreateGameForm() {
   const [teamCount, setTeamCount] = createSignal(2);
@@ -44,7 +44,7 @@ function CreateGameForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/games`, {
+      const response = await fetch(`${API_URL}/games`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

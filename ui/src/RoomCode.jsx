@@ -2,7 +2,7 @@ import { createSignal, Show } from "solid-js";
 import { useNavigate } from "@solidjs/router";
 import bgRoomCode from "./assets/bg-purple-circle.png";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const RoomCode = () => {
     const [joinCode, setJoinCode] = createSignal("");
@@ -22,7 +22,7 @@ const RoomCode = () => {
         setIsSubmitting(true);
 
         try {
-            const response = await fetch(`${API_URL}/api/games/join`, {
+            const response = await fetch(`${API_URL}/games/join`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -1,7 +1,7 @@
 import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { useLocation, useNavigate, useSearchParams } from "@solidjs/router";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const DisplayCode = () => {
     const location = useLocation();
@@ -37,7 +37,7 @@ const DisplayCode = () => {
         }
 
         try {
-            const response = await fetch(`${API_URL}/api/games/${sessionId}`);
+            const response = await fetch(`${API_URL}/games/${sessionId}`);
             const data = await response.json();
 
             if (!response.ok) {
@@ -67,7 +67,7 @@ const DisplayCode = () => {
 
         try {
             const hostToken = sessionStorage.getItem("icebreaker_host_token") || undefined;
-            const response = await fetch(`${API_URL}/api/games/${sessionId}/start`, {
+            const response = await fetch(`${API_URL}/games/${sessionId}/start`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

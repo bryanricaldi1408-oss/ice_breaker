@@ -2,7 +2,7 @@ import { createEffect, createSignal, For, onCleanup, onMount, Show } from "solid
 import { useLocation, useNavigate, useSearchParams } from "@solidjs/router";
 import bgImage from "./assets/bg-purple-circle.png";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const WaitingRoom = () => {
     const location = useLocation();
@@ -46,7 +46,7 @@ const WaitingRoom = () => {
         }
 
         try {
-            const response = await fetch(`${API_URL}/api/games/${sessionId}`);
+            const response = await fetch(`${API_URL}/games/${sessionId}`);
             const data = await response.json();
 
             if (!response.ok) {
@@ -89,7 +89,7 @@ const WaitingRoom = () => {
         setSelectingTeamId(teamId);
 
         try {
-            const response = await fetch(`${API_URL}/api/games/${sessionId}/select-team`, {
+            const response = await fetch(`${API_URL}/games/${sessionId}/select-team`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
